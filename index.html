@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบติดตามแรงดันไอน้ำ Boiler</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">BOILER MONITOR</p>
+        <h1>ระบบติดตามแรงดันไอน้ำ</h1>
+      </div>
+      <label class="site-picker">
+        จุดติดตั้ง
+        <select id="siteSelect" aria-label="เลือกจุดติดตั้ง">
+          <option value="boiler">Boiler (เมนหลัก)</option>
+          <option value="line1">Line 1</option>
+          <option value="line2">Line 2</option>
+          <option value="line3">Line 3</option>
+          <option value="line4">Line 4</option>
+        </select>
+      </label>
+    </header>
+
+    <div id="alarmToast" class="alarm-toast" role="alert" aria-live="assertive" hidden>
+      <div class="toast-icon" aria-hidden="true">!</div>
+      <div class="toast-content">
+        <strong id="alarmToastTitle">แจ้งเตือนแรงดัน</strong>
+        <span id="alarmToastMessage"></span>
+      </div>
+      <button id="closeAlarmToast" type="button" class="toast-close" aria-label="ปิดการแจ้งเตือน">×</button>
+    </div>
+
+    <div id="alarmBanner" class="alarm-box" role="alert" hidden>
+      แจ้งเตือนแรงดันต่ำ: <span id="alarmMessage"></span>
+    </div>
+
+    <div id="statusCard" class="card is-ok">
+      <div class="card-top">
+        <strong id="latestCardTitle">แรงดันไอน้ำปัจจุบัน - Boiler (เมนหลัก)</strong>
+        <div class="card-actions">
+          <button id="notificationBtn" type="button" class="btn-refresh">เปิดแจ้งเตือน</button>
+          <button id="refreshBtn" type="button" class="btn-refresh">รีเฟรชทันที</button>
+        </div>
+      </div>
+      <div class="value-big">
+        <span id="latestValue">--</span> <span id="latestUnit" class="unit-label">Bar</span>
+      </div>
+      <div class="status-line">
+        <span id="statusBadge" class="status-badge">กำลังโหลด</span>
+        <span id="statusText" class="status-text">กำลังโหลดข้อมูล...</span>
+      </div>
+      <div id="lastTime" class="last-time">อัปเดตล่าสุด: -</div>
+    </div>
+
+    <section class="card history-card">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">แนวโน้มแรงดัน</h2>
+          <p class="section-description">กราฟแสดงค่าตามช่วงวันที่เลือก</p>
+        </div>
+        <div class="range-controls">
+          <label>ตั้งแต่ <input id="fromDate" type="date" /></label>
+          <label>ถึง <input id="toDate" type="date" /></label>
+          <button id="applyRangeBtn" type="button" class="btn-refresh">แสดงข้อมูล</button>
+        </div>
+      </div>
+      <div class="chart-legend" aria-label="คำอธิบายกราฟ">
+        <span><i class="legend-line"></i>แรงดัน</span>
+        <span><i class="legend-line warning-line"></i>ขอบเขต Warning 7.6 Bar</span>
+        <span><i class="legend-line alarm-line"></i>ขอบเขต Alarm 7.1 Bar</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="pressureChart" viewBox="0 0 900 300" role="img" aria-label="กราฟแนวโน้มแรงดันไอน้ำ"></svg>
+        <p id="chartEmpty" class="chart-empty" hidden>ไม่มีข้อมูลในช่วงวันที่เลือก</p>
+      </div>
+      <p id="rangeSummary" class="range-summary"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">ประวัติการอ่านค่าแรงดันทั้งหมด</h2>
+      <p id="alarmHistorySummary" class="section-description">กำลังตรวจสอบข้อมูล...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>เวลา</th>
+              <th>ค่าแรงดัน</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="alarmHistoryBody">
+            <tr><td colspan="4">กำลังตรวจสอบข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-pagination">
+        <button id="prevHistoryBtn" type="button" class="btn-refresh">ก่อนหน้า</button>
+        <span id="historyPageInfo" aria-live="polite">หน้า 1 / 1</span>
+        <button id="nextHistoryBtn" type="button" class="btn-refresh">ถัดไป</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dataService.js"></script>
+  <script src="js/alarmEvaluator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
