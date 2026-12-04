@@ -51,6 +51,40 @@
     return Date.UTC(d[0], d[1] - 1, d[2], t[0] || 0, t[1] || 0, t[2] || 0);
   }
 
+  function getInputTimeValue(date, time, includeMinuteEnd) {
+    if (!date) return null;
+    const dateParts = date.split('-').map(Number);
+    const timeParts = String(time || '00:00').split(':').map(Number);
+    if (includeMinuteEnd && time === '23:00') {
+      timeParts[1] = 59;
+      timeParts[2] = 59;
+    }
+    return Date.UTC(
+      dateParts[0],
+      dateParts[1] - 1,
+      dateParts[2],
+      timeParts[0] || 0,
+      timeParts[1] || 0,
+      includeMinuteEnd ? 59 : 0
+    );
+  }
+
+  function populateTimeOptions() {
+    const fromTime = document.getElementById('fromTime');
+    const toTime = document.getElementById('toTime');
+    for (let hour = 0; hour < 24; hour += 1) {
+      const time = String(hour).padStart(2, '0') + ':00';
+      [fromTime, toTime].forEach(function (select) {
+        const option = document.createElement('option');
+        option.value = time;
+        option.textContent = time;
+        select.appendChild(option);
+      });
+    }
+    fromTime.value = '00:00';
+    toTime.value = '23:00';
+  }
+
   // rows ถูกเรียงตามเวลาแล้ว แถวสุดท้ายคือค่าล่าสุด
   function getLatestRow(rows) {
     return rows.length ? rows[rows.length - 1] : null;
@@ -59,8 +93,7 @@
   function clearSelectedSiteData() {
     latestDate = null;
     historyPage = 0;
-    document.getElementById('fromDate').value = '';
-    document.getElementById('toDate').value = '';
+    document.getElementById('selectedDate').value = '';
     window.AlarmUI.clearLatestCard(getSelectedSiteName());
     window.AlarmUI.renderPressureChart([], config.alarmMinBar, config.normalMinBar);
     window.AlarmUI.renderHistoryTable([], config, 0, historyPageSize);
@@ -79,12 +112,17 @@
 
   function renderSelectedRange(resetHistoryPage) {
     if (resetHistoryPage) historyPage = 0;
-    const fromDate = document.getElementById('fromDate').value;
-    const toDate = document.getElementById('toDate').value;
+    const selectedDate = document.getElementById('selectedDate').value;
+    const fromTime = document.getElementById('fromTime').value;
+    const toTime = document.getElementById('toTime').value;
+    const start = getInputTimeValue(selectedDate, fromTime, false);
+    const end = getInputTimeValue(selectedDate, toTime, true);
     const selectedRows = allRows.filter(function (row) {
+      const timestamp = toTimeValue(row);
       return row.site === selectedSite &&
-        (!fromDate || row.date >= fromDate) &&
-        (!toDate || row.date <= toDate);
+        row.date === selectedDate &&
+        timestamp >= start &&
+        timestamp <= end;
     });
 
     window.AlarmUI.renderPressureChart(selectedRows, config.alarmMinBar, config.normalMinBar);
@@ -175,7 +213,7 @@
       if (latest) {
         window.AlarmUI.updateLatestCard(latest, config);
         window.AlarmUI.updateSiteLabels(getSelectedSiteName());
-        window.AlarmUI.initializeDateRange(selectedRows[0].date, latest.date, previousLatestDate);
+        window.AlarmUI.initializeDateFilter(latest.date, previousLatestDate);
         latestDate = latest.date;
       } else {
         window.AlarmUI.clearLatestCard(getSelectedSiteName());
@@ -191,6 +229,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     restoreHistory();
+    populateTimeOptions();
     window.AlarmUI.initializeNotificationControls();
 
     document.getElementById('siteSelect').addEventListener('change', function (event) {
