@@ -5,7 +5,7 @@ window.ALARM_CONFIG = {
   csvUrl: '/api/data.csv',
   alarmMinBar: 7.1,
   normalMinBar: 7.6,
-  refreshIntervalMs: 5000, // ดึงข้อมูลใหม่ทุก 5 วินาที
+  refreshIntervalMs: 2000, // ดึงข้อมูลใหม่ทุก 2 วินาที
   sites: [
     { id: 'boiler', name: 'Boiler (เมนหลัก)', csvUrl: '/api/boiler.csv', columns: ['boiler', 'boilermain', 'boilerpressure', 'boiler value'] },
     { id: 'line1', name: 'Line 1', csvUrl: '/api/line1.csv', columns: ['line1', 'line 1', 'line1pressure', 'line1 value'] },
