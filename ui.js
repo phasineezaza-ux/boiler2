@@ -58,11 +58,11 @@ window.AlarmUI = (function () {
     }
   }
 
-  function initializeDateRange(firstDate, lastDate, previousLatestDate) {
-    const fromDate = document.getElementById('fromDate');
-    const toDate = document.getElementById('toDate');
-    if (!fromDate.value) fromDate.value = firstDate;
-    if (!toDate.value || toDate.value === previousLatestDate) toDate.value = lastDate;
+  function initializeDateFilter(latestDate, previousLatestDate) {
+    const selectedDate = document.getElementById('selectedDate');
+    if (!selectedDate.value || selectedDate.value === previousLatestDate) {
+      selectedDate.value = latestDate;
+    }
   }
 
   function renderPressureChart(rows, alarmMinBar, normalMinBar) {
@@ -74,24 +74,37 @@ window.AlarmUI = (function () {
     if (!rows.length) {
       svg.hidden = true;
       emptyMessage.hidden = false;
-      summary.textContent = 'ไม่มีข้อมูลในช่วงวันที่เลือก';
+      summary.textContent = 'ไม่มีข้อมูลในวันที่และช่วงเวลาที่เลือก';
       return;
     }
 
     svg.hidden = false;
     emptyMessage.hidden = true;
+    const values = rows.map(function (row) { return row.value; }).filter(function (value) {
+      return Number.isFinite(value) && value >= 0;
+    });
+    const total = values.reduce(function (sum, value) { return sum + value; }, 0);
+    const alarmCount = values.filter(function (value) {
+      return window.AlarmEvaluator.classifyValue(value, alarmMinBar, normalMinBar) === 'alarm';
+    }).length;
     summary.textContent = 'แสดง ' + rows.length.toLocaleString() + ' จุดข้อมูล';
+    if (values.length) {
+      summary.textContent += ' · เฉลี่ย ' + (total / values.length).toFixed(2) + ' Bar' +
+        ' · ต่ำสุด ' + Math.min.apply(null, values).toFixed(1) + ' Bar' +
+        ' · สูงสุด ' + Math.max.apply(null, values).toFixed(1) + ' Bar';
+    }
+    summary.textContent += ' · Alarm ' + alarmCount.toLocaleString() + ' ครั้ง';
 
     const width = 900;
     const height = 300;
     const margin = { top: 20, right: 24, bottom: 42, left: 58 };
     const plotWidth = width - margin.left - margin.right;
     const plotHeight = height - margin.top - margin.bottom;
-    const values = rows.map(function (row) { return row.value; }).filter(function (value) {
+    const chartValues = rows.map(function (row) { return row.value; }).filter(function (value) {
       return value > 0;
     });
-    let minValue = Math.min.apply(null, values.concat([alarmMinBar]));
-    let maxValue = Math.max.apply(null, values.concat([normalMinBar]));
+    let minValue = Math.min.apply(null, chartValues.concat([alarmMinBar]));
+    let maxValue = Math.max.apply(null, chartValues.concat([normalMinBar]));
     const padding = Math.max((maxValue - minValue) * 0.12, 0.2);
     minValue = Math.max(0, minValue - padding);
     maxValue += padding;
@@ -353,7 +366,7 @@ window.AlarmUI = (function () {
     updateSiteLabels: updateSiteLabels,
     clearLatestCard: clearLatestCard,
     updateLatestCard: updateLatestCard,
-    initializeDateRange: initializeDateRange,
+    initializeDateFilter: initializeDateFilter,
     renderPressureChart: renderPressureChart,
     renderHistoryTable: renderHistoryTable,
     showError: showError,
