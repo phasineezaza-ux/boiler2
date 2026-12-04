@@ -128,7 +128,7 @@ window.AlarmDataService = (function () {
 
   async function fetchCsvRows(csvUrl, sites, defaultSite) {
     const urlWithNoCache = csvUrl + (csvUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
-    const response = await fetch(urlWithNoCache);
+    const response = await fetch(urlWithNoCache, { cache: 'no-store' });
     if (!response.ok) {
       throw new Error('ไม่สามารถดึงข้อมูล CSV ได้ (HTTP ' + response.status + ')');
     }
