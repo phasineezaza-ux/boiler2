@@ -269,8 +269,9 @@ input,
   gap: 8px;
 }
 
-.range-controls input {
-  min-width: 142px;
+.range-controls input,
+.range-controls select {
+  min-width: 132px;
 }
 
 .chart-legend {
@@ -395,7 +396,8 @@ th {
   .card { padding: 17px; }
   .range-controls { justify-content: flex-start; }
   .range-controls label { flex: 1 1 100%; justify-content: space-between; }
-  .range-controls input { flex: 1; }
+  .range-controls input,
+  .range-controls select { flex: 1; }
   .chart-axis-label { font-size: 10px; }
   .card-top { align-items: flex-start; }
   .card-actions { justify-content: flex-end; }
