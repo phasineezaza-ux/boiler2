@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบติดตามแรงดันไอน้ำ Boiler</title>
-    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="container">
@@ -60,11 +60,16 @@
       <div class="section-heading">
         <div>
           <h2 class="section-title">แนวโน้มแรงดัน</h2>
-          <p class="section-description">กราฟแสดงค่าตามช่วงวันที่เลือก</p>
+          <p class="section-description">กราฟแสดงค่าตามวันที่และช่วงเวลาที่เลือก</p>
         </div>
         <div class="range-controls">
-          <label>ตั้งแต่ <input id="fromDate" type="date" /></label>
-          <label>ถึง <input id="toDate" type="date" /></label>
+          <label>วันที่ <input id="selectedDate" type="date" /></label>
+          <label>เวลาเริ่ม
+            <select id="fromTime" aria-label="เลือกเวลาเริ่ม"></select>
+          </label>
+          <label>เวลาสิ้นสุด
+            <select id="toTime" aria-label="เลือกเวลาสิ้นสุด"></select>
+          </label>
           <button id="applyRangeBtn" type="button" class="btn-refresh">แสดงข้อมูล</button>
         </div>
       </div>
@@ -106,10 +111,10 @@
     </section>
   </div>
 
-    <script src="config.js"></script>
-  <script src="dataService.js"></script>
-  <script src="alarmEvaluator.js"></script>
-  <script src="ui.js"></script>
-  <script src="app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dataService.js"></script>
+  <script src="js/alarmEvaluator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
