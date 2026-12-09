@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/boiler.csv",
-      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub?gid=0&single=true&output=csv"
+      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2hmYqfIpS5VTV_fJxKL5d90ApAruSP8CRyspDxw-EYNIiBD4ky-QNAcLxtgsGIM4WtmDqKsSZf9-S/pub?gid=2130338413&single=true&output=csv"
     },
     {
       "source": "/api/data.csv",
@@ -10,19 +10,19 @@
     },
     {
       "source": "/api/line1.csv",
-      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub?gid=537911041&single=true&output=csv"
+      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2hmYqfIpS5VTV_fJxKL5d90ApAruSP8CRyspDxw-EYNIiBD4ky-QNAcLxtgsGIM4WtmDqKsSZf9-S/pub?gid=1530127262&single=true&output=csv"
     },
     {
       "source": "/api/line2.csv",
-      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub?gid=934238117&single=true&output=csv"
+      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2hmYqfIpS5VTV_fJxKL5d90ApAruSP8CRyspDxw-EYNIiBD4ky-QNAcLxtgsGIM4WtmDqKsSZf9-S/pub?gid=1854679441&single=true&output=csv"
     },
     {
       "source": "/api/line3.csv",
-      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub?gid=2045814461&single=true&output=csv"
+      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2hmYqfIpS5VTV_fJxKL5d90ApAruSP8CRyspDxw-EYNIiBD4ky-QNAcLxtgsGIM4WtmDqKsSZf9-S/pub?gid=2086253814&single=true&output=csv"
     },
     {
       "source": "/api/line4.csv",
-      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub?gid=319676106&single=true&output=csv"
+      "destination": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2hmYqfIpS5VTV_fJxKL5d90ApAruSP8CRyspDxw-EYNIiBD4ky-QNAcLxtgsGIM4WtmDqKsSZf9-S/pub?gid=492090855&single=true&output=csv"
     }
   ]
 }
