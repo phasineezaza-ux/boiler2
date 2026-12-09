@@ -1,13 +1,13 @@
 $ErrorActionPreference = 'Stop'
 $root = [System.IO.Path]::GetFullPath($PSScriptRoot)
-$spreadsheetBase = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vROK0uiUC_YnzJ-5OLxcBxa7b_-WnyB9zr7KavtNRzAaw7o6e-HXUFTR0FcmSvPZah7PaC3Tj6h8SPP/pub'
+$spreadsheetBase = 'https://script.google.com/macros/s/AKfycbxf4vwisKOykVLF0RYT3_moUjG7h92v__1QVyqGaMRJ7if7ALQf7YTub22hd2gjAUAp/exec'
 $csvSources = @{
-    '/api/boiler.csv' = $spreadsheetBase + '?gid=0&single=true&output=csv'
-    '/api/data.csv'   = $spreadsheetBase + '?gid=0&single=true&output=csv'
-    '/api/line1.csv'  = $spreadsheetBase + '?gid=537911041&single=true&output=csv'
-    '/api/line2.csv'  = $spreadsheetBase + '?gid=934238117&single=true&output=csv'
-    '/api/line3.csv'  = $spreadsheetBase + '?gid=2045814461&single=true&output=csv'
-    '/api/line4.csv'  = $spreadsheetBase + '?gid=319676106&single=true&output=csv'
+    '/api/boiler.csv' = $spreadsheetBase + '?gid=2130338413'
+    '/api/data.csv'   = $spreadsheetBase + '?gid=2130338413'
+    '/api/line1.csv'  = $spreadsheetBase + '?gid=1530127262'
+    '/api/line2.csv'  = $spreadsheetBase + '?gid=1854679441'
+    '/api/line3.csv'  = $spreadsheetBase + '?gid=2086253814'
+    '/api/line4.csv'  = $spreadsheetBase + '?gid=492090855'
 }
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add('http://127.0.0.1:8001/')
@@ -62,6 +62,16 @@ while ($listener.IsListening) {
     }
 
     $response.ContentLength64 = $bytes.Length
-    $response.OutputStream.Write($bytes, 0, $bytes.Length)
-    $response.Close()
+    try {
+        $response.OutputStream.Write($bytes, 0, $bytes.Length)
+    } catch [System.Net.HttpListenerException] {
+        Write-Warning ('Client disconnected while receiving ' + $requestPath)
+    } catch {
+        Write-Warning ('Could not send ' + $requestPath + ': ' + $_.Exception.Message)
+    } finally {
+        try {
+            $response.Close()
+        } catch [System.Net.HttpListenerException] {
+        }
+    }
 }
